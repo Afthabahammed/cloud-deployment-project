@@ -1,0 +1,25 @@
+---
+- name: Deploy Docker Web App
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Pull Docker image
+      community.docker.docker_image:
+        name: afthab12/cloud-web-app
+        tag: latest
+        source: pull
+
+    - name: Remove old container
+      community.docker.docker_container:
+        name: cloud-web-app
+        state: absent
+
+    - name: Run container
+      community.docker.docker_container:
+        name: cloud-web-app
+        image: afthab12/cloud-web-app:latest
+        state: started
+        restart_policy: always
+        ports:
+          - "8080:80"
